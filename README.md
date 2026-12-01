@@ -66,6 +66,7 @@ claude-hooks/
 ├── adapters/<target>/     # one folder per non-Claude-Code harness (opencode)
 ├── skills/<name>/         # one self-contained skill (SKILL.md) per workflow
 ├── docs/                  # design docs + install manuals (docs/opencode.md)
+├── global/CLAUDE.md       # user-wide rules, copied to ~/.claude/CLAUDE.md
 ├── lib/hook-io.mjs        # shared stdin/decision helpers
 ├── lib/shell-lex.mjs      # shared quote-aware argv lexer (git-guard, bash-guard)
 └── README.md
@@ -111,6 +112,16 @@ Push this repo to GitHub, then on each machine:
 > - another GitHub repo, optionally pinned → `{ "source": "github", "repo": "owner/repo", "ref": "v1.0.0" }`
 >
 > A single marketplace may mix these, so it can catalog plugins from several repos.
+
+### Global rules
+
+`global/CLAUDE.md` holds the user-wide rules that apply in every repo. Claude
+Code reads them from `~/.claude/CLAUDE.md`. The plugin install leaves that file
+alone, so copy it on each machine:
+
+```bash
+cp global/CLAUDE.md ~/.claude/CLAUDE.md
+```
 
 ## Notes on hook semantics
 
